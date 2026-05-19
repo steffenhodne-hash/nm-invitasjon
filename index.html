@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<title>NM i energimontørfaget 2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #c8c0c1;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+  .page {
+    width: 794px;
+    background: #F2D4D6;
+    box-shadow: 0 8px 60px rgba(0,0,0,0.25);
+  }
+
+  /* ── BIG HERO ── */
+  .hero {
+    background: #00215C;
+    padding: 52px 60px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  /* Giant decorative circle top-right */
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    background: #0033A1;
+  }
+  /* Small teal circle bottom-left */
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 60px; left: -30px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(56,212,173,0.18);
+  }
+
+  .hero-logo {
+    position: relative; z-index: 2;
+    margin-bottom: 48px;
+  }
+  .hero-logo svg { width: 180px; height: auto; }
+
+  .hero-kicker {
+    position: relative; z-index: 2;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #38D4AD;
+    margin-bottom: 16px;
+  }
+
+  .hero-title {
+    position: relative; z-index: 2;
+    font-size: 58px;
+    font-weight: 700;
+    line-height: 1.0;
+    color: #F2D4D6;
+    margin-bottom: 6px;
+  }
+  .hero-title span {
+    color: #38D4AD;
+    display: block;
+  }
+
+  /* Overlapping pink blob at bottom of hero */
+  .hero-blob {
+    position: relative; z-index: 2;
+    margin-top: 40px;
+    margin-left: -60px;
+    margin-right: -60px;
+    background: #F2D4D6;
+    height: 48px;
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+
+  /* ── PINK BODY ── */
+  .body { padding: 0 60px 52px; background: #F2D4D6; }
+
+  .tagline {
+    font-size: 16px;
+    color: #00215C;
+    line-height: 1.7;
+    margin-bottom: 44px;
+    max-width: 560px;
+    padding-top: 8px;
+  }
+  .tagline strong { color: #0033A1; }
+
+  /* ── DATE ROW ── */
+  .date-row {
+    display: flex;
+    gap: 0;
+    margin-bottom: 48px;
+    border-left: 4px solid #0033A1;
+  }
+  .date-item {
+    padding: 16px 28px;
+    border-right: 1px solid rgba(0,33,92,0.15);
+    flex: 1;
+  }
+  .date-item:last-child { border-right: none; }
+  .di-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #0033A1;
+    margin-bottom: 5px;
+  }
+  .di-date {
+    font-size: 17px;
+    font-weight: 700;
+    color: #00215C;
+    margin-bottom: 3px;
+  }
+  .di-sub {
+    font-size: 12px;
+    color: rgba(0,33,92,0.55);
+    line-height: 1.4;
+  }
+
+  /* ── BODY TEXT ── */
+  .body-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 44px;
+  }
+
+  h3.sec {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0033A1;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #00215C;
+  }
+
+  p.bt {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #2a1c1d;
+    margin-bottom: 8px;
+  }
+  p.bt strong { color: #00215C; }
+
+  ul.bl {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  ul.bl li {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: #2a1c1d;
+    padding: 5px 0 5px 16px;
+    position: relative;
+    border-bottom: 1px solid rgba(0,33,92,0.1);
+  }
+  ul.bl li:last-child { border-bottom: none; }
+  ul.bl li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 50%;
+    transform: translateY(-50%);
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #38D4AD;
+  }
+
+  /* ── PRAKTISK INFO ── */
+  .info-strip {
+    background: white;
+    border-radius: 3px;
+    padding: 20px 24px;
+    margin-top: 14px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #2a1c1d;
+  }
+  .info-strip strong { color: #0033A1; font-weight: 700; }
+
+  /* ── PREMIE ── */
+  .premie {
+    background: #00215C;
+    border-radius: 3px;
+    padding: 20px 22px;
+    margin-top: 14px;
+    text-align: center;
+  }
+  .premie .pl { font-size: 10px; color: #38D4AD; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700; margin-bottom: 4px; }
+  .premie .pa { font-size: 36px; font-weight: 700; color: #F2D4D6; line-height: 1; margin-bottom: 2px; }
+  .premie .ps { font-size: 12px; color: rgba(242,212,214,0.5); }
+
+  /* ── CTA ── */
+  .cta {
+    background: #0033A1;
+    padding: 32px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 0 -60px;
+  }
+  .cta h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #F2D4D6;
+    margin-bottom: 5px;
+  }
+  .cta p {
+    font-size: 12.5px;
+    color: rgba(242,212,214,0.5);
+  }
+  .cta-btn {
+    background: #38D4AD;
+    color: #00215C;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 13px 28px;
+    border-radius: 2px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: #00215C;
+    padding: 24px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 0 -60px -52px;
+  }
+  .footer svg { width: 130px; height: auto; display: block; margin-bottom: 6px; }
+  .fa { font-size: 11px; color: rgba(242,212,214,0.35); line-height: 1.6; }
+  .fc { text-align: right; }
+  .fcl { font-size: 10px; color: #38D4AD; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 3px; }
+  .fcn { font-size: 15px; font-weight: 700; color: #F2D4D6; margin-bottom: 2px; }
+  .fcp { font-size: 12px; color: rgba(242,212,214,0.45); }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .page { box-shadow: none; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-logo">
+      <svg viewBox="0 0 1600 274.53" xmlns="http://www.w3.org/2000/svg"><g><path fill="#F2D4D6" d="M0.33,122.24h167.53V101.5H94.08c10.51-13.74,27.41-22.7,46.53-22.7h27.67V11.87h-40.32
+		C61.59,11.87,7,60.23,0.33,122.24z"/>
+	<path fill="#F2D4D6" d="M91.63,163.4h76.2v-5.07h0.03v-14.61H0c4.66,63.95,60.14,114.45,127.95,114.45h40.32v-68.54h-27.67
+		C119.9,189.64,101.81,179.13,91.63,163.4z"/>
+	<path fill="#F2D4D6" d="M283.65,164.62l-3.47-4.94l-8.57-15.06l-75.57,0c4.66,63.95,60.14,114.45,127.95,114.45h40.32v-68.54
+		h-27.67C315.93,190.54,293.83,180.35,283.65,164.62z"/>
+	<path fill="#F2D4D6" d="M389.05,123.13h167.53V102.4H482.8c10.51-13.74,27.41-22.7,46.53-22.7H557V12.77h-40.32
+		C450.31,12.77,395.72,61.13,389.05,123.13z"/>
+	<path fill="#F2D4D6" d="M716.21,95.36c18.34,0,34.07,11.07,40.93,26.88h86.27c-8.64-62.54-62.28-110.72-127.2-110.72
+		c-64.93,0-118.56,48.18-127.2,110.72h86.28C682.15,106.43,697.88,95.36,716.21,95.36z"/>
+	<path fill="#F2D4D6" d="M716.21,184.58c-23.37,0-42.5-17.97-44.42-40.85h-83.94c1.99,69.21,58.67,124.69,128.36,124.69
+		c69.68,0,126.36-55.48,128.36-124.69h-83.93C758.72,166.61,739.58,184.58,716.21,184.58z"/>
+	<path fill="#F2D4D6" d="M991.03,143.73c16.32,13.42,37.18,29.83,37.18,33.06c0,11.27-15.07,10.47-15.07,10.47H951.7v71.95
+		c0,0,29.56,0,72.48,0c64.96,0,89.93-28.46,89.93-71.95c0-22.24-6.34-34.15-15.12-43.53H991.03z"/>
+	<path fill="#F2D4D6" d="M1074.81,122.24c-16.9-14.28-40.15-32.06-40.15-35.38c0-9.39,15.26-9.13,15.26-9.13h56.14V12.77
+		c0,0-75.43,0-81.91,0c-6.47,0-73.52,0-73.52,64.43c0,18.71,9.79,34.64,17.88,45.04H1074.81z"/>
+	<path fill="#F2D4D6" d="M1261.07,92.19l-18.71,30.05h50.07l6.91-11.1c2.37,3.39,4.25,7.12,5.56,11.1h85.21
+		c-3.61-33.33-20.74-62.75-46.01-82.98L1368.56,0h-50.07l-11.52,18.51c-13.88-4.98-28.89-7.71-44.55-7.71
+		c-66.36,0-120.95,48.81-127.73,111.44h85.26C1225.55,105.19,1241.76,92.75,1261.07,92.19z"/>
+	<path fill="#F2D4D6" d="M1262.4,178.67c-1.67,0-3.31-0.1-4.93-0.28l21.58-34.66h-50.07l-6.63,10.64
+		c-1.67-3.33-2.88-6.91-3.65-10.64h-84.44c2.28,33.41,18.11,63.22,42.23,84.29l-28.96,46.51h50.08l15.08-24.21
+		c15.29,6.23,32.09,9.68,49.72,9.68c68.05,0,123.71-51.33,128.13-116.27h-84.36C1302.17,163.64,1284.11,178.67,1262.4,178.67z"/>
+	<path fill="#F2D4D6" d="M1522.03,94.25c0,19.79-21.27,16.26-21.27,16.26v11.72h85.16c4.83-7.64,9.07-19.47,9.07-37.58
+		c0-7.09-5.42-77.94-92.33-77.94c-86.91,0-88.39,72.52-88.39,72.52v43h75.23c0-4.5,0-8.46,0-11.72c0-34.61,10.74-35.03,15.29-35.03
+		C1507.99,75.49,1522.03,76.74,1522.03,94.25z"/>
+	<path fill="#F2D4D6" d="M1586.49,143.73h-85.72v27.66c0,0,18.35,0,18.35,22.51c0,17.93-0.18,64.67-0.18,64.67h80.47
+		c0,0,0.59-70.5,0.59-91.35C1600,157.02,1593.32,149.14,1586.49,143.73z"/>
+	<path fill="#F2D4D6" d="M1414.28,258.57h75.23c0,0,0-68.07,0-114.84h-75.23V258.57z"/>
+	<path fill="#F2D4D6" d="M271.59,11.87h-75.23V121.9h75.23C271.59,121.9,271.59,56.68,271.59,11.87z"/>
+	<path fill="#F2D4D6" d="M388.72,144.62V259.2h75.23c0,0,0-50.95,0-94.91h92.6v-5.07h0.03v-14.61h-92.63H388.72z"/></g></svg>
+    </div>
+    <div class="hero-kicker">Invitasjon · NM 2026</div>
+    <div class="hero-title">
+      NM i<br>
+      <span>energimontør-<br>faget</span>
+    </div>
+    <div class="hero-blob"></div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <p class="tagline">
+      Vi inviterer deres lærlinger til å delta i <strong>Norges beste konkurranse</strong> for energimontørlærlinger —
+      13.–14. oktober 2026 på Thon Hotel Oslo Airport, Gardermoen.
+    </p>
+
+    <!-- DATE ROW -->
+    <div class="date-row">
+      <div class="date-item">
+        <div class="di-label">Kvalifisering – Elfo Sør</div>
+        <div class="di-date">18. juni 2026</div>
+        <div class="di-sub">Torsdag · kl. 18–20<br>Kjøita 6, Kristiansand</div>
+      </div>
+      <div class="date-item">
+        <div class="di-label">NM-finalen</div>
+        <div class="di-date">13.–14. okt 2026</div>
+        <div class="di-sub">Thon Hotel Oslo Airport<br>Gardermoen</div>
+      </div>
+      <div class="date-item">
+        <div class="di-label">Premiering</div>
+        <div class="di-date">14. okt 2026</div>
+        <div class="di-sub">Nettverksfest<br>Thon Hotel Congress</div>
+      </div>
+    </div>
+
+    <div class="body-grid">
+
+      <div>
+        <h3 class="sec">Kvalifisering</h3>
+        
+        <p class="bt">Undervisning i <strong>FSE og FEF</strong>, etterfulgt av kvalifiseringsprøven.</p>
+        <div class="info-strip">
+          <strong>Dato:</strong> Torsdag 18. juni 2026<br>
+          <strong>Tid:</strong> Kl. 18:00–20:00<br>
+          <strong>Sted:</strong> Kjøita 6, 4630 Kristiansand
+        </div>
+      </div>
+
+      <div>
+        <h3 class="sec">Krav til deltakelse</h3>
+        <ul class="bl">
+          <li>Gyldig lærlingkontrakt under konkurransen</li>
+          <li>Ikke ferdig utdannet</li>
+          <li>Maks 22 år (f. 2004 eller senere)</li>
+        </ul>
+
+        <h3 class="sec" style="margin-top:24px;">Finalistene får dekket</h3>
+        <ul class="bl">
+          <li>Måltider + inngang Nettverksuken</li>
+          <li>Overnatting reservert av arrangør</li>
+          <li>Reise dekkes av bedriften</li>
+        </ul>
+
+        <div class="premie">
+          <div class="pl">Premie til vinneren</div>
+          <div class="pa">10 000 kr</div>
+          <div class="ps">reisegavesjekk</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CTA -->
+    <div class="cta">
+      <div>
+        <h3>Meld på dine deltakere</h3>
+        <p>Program sendes til påmeldte og faglig leder</p>
+      </div>
+      <a class="cta-btn" href="https://forms.office.com/e/nY715c6X8x">Meld på her →</a>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <div>
+        <svg viewBox="0 0 1600 274.53" xmlns="http://www.w3.org/2000/svg"><g><path fill="#F2D4D6" d="M0.33,122.24h167.53V101.5H94.08c10.51-13.74,27.41-22.7,46.53-22.7h27.67V11.87h-40.32
+		C61.59,11.87,7,60.23,0.33,122.24z"/>
+	<path fill="#F2D4D6" d="M91.63,163.4h76.2v-5.07h0.03v-14.61H0c4.66,63.95,60.14,114.45,127.95,114.45h40.32v-68.54h-27.67
+		C119.9,189.64,101.81,179.13,91.63,163.4z"/>
+	<path fill="#F2D4D6" d="M283.65,164.62l-3.47-4.94l-8.57-15.06l-75.57,0c4.66,63.95,60.14,114.45,127.95,114.45h40.32v-68.54
+		h-27.67C315.93,190.54,293.83,180.35,283.65,164.62z"/>
+	<path fill="#F2D4D6" d="M389.05,123.13h167.53V102.4H482.8c10.51-13.74,27.41-22.7,46.53-22.7H557V12.77h-40.32
+		C450.31,12.77,395.72,61.13,389.05,123.13z"/>
+	<path fill="#F2D4D6" d="M716.21,95.36c18.34,0,34.07,11.07,40.93,26.88h86.27c-8.64-62.54-62.28-110.72-127.2-110.72
+		c-64.93,0-118.56,48.18-127.2,110.72h86.28C682.15,106.43,697.88,95.36,716.21,95.36z"/>
+	<path fill="#F2D4D6" d="M716.21,184.58c-23.37,0-42.5-17.97-44.42-40.85h-83.94c1.99,69.21,58.67,124.69,128.36,124.69
+		c69.68,0,126.36-55.48,128.36-124.69h-83.93C758.72,166.61,739.58,184.58,716.21,184.58z"/>
+	<path fill="#F2D4D6" d="M991.03,143.73c16.32,13.42,37.18,29.83,37.18,33.06c0,11.27-15.07,10.47-15.07,10.47H951.7v71.95
+		c0,0,29.56,0,72.48,0c64.96,0,89.93-28.46,89.93-71.95c0-22.24-6.34-34.15-15.12-43.53H991.03z"/>
+	<path fill="#F2D4D6" d="M1074.81,122.24c-16.9-14.28-40.15-32.06-40.15-35.38c0-9.39,15.26-9.13,15.26-9.13h56.14V12.77
+		c0,0-75.43,0-81.91,0c-6.47,0-73.52,0-73.52,64.43c0,18.71,9.79,34.64,17.88,45.04H1074.81z"/>
+	<path fill="#F2D4D6" d="M1261.07,92.19l-18.71,30.05h50.07l6.91-11.1c2.37,3.39,4.25,7.12,5.56,11.1h85.21
+		c-3.61-33.33-20.74-62.75-46.01-82.98L1368.56,0h-50.07l-11.52,18.51c-13.88-4.98-28.89-7.71-44.55-7.71
+		c-66.36,0-120.95,48.81-127.73,111.44h85.26C1225.55,105.19,1241.76,92.75,1261.07,92.19z"/>
+	<path fill="#F2D4D6" d="M1262.4,178.67c-1.67,0-3.31-0.1-4.93-0.28l21.58-34.66h-50.07l-6.63,10.64
+		c-1.67-3.33-2.88-6.91-3.65-10.64h-84.44c2.28,33.41,18.11,63.22,42.23,84.29l-28.96,46.51h50.08l15.08-24.21
+		c15.29,6.23,32.09,9.68,49.72,9.68c68.05,0,123.71-51.33,128.13-116.27h-84.36C1302.17,163.64,1284.11,178.67,1262.4,178.67z"/>
+	<path fill="#F2D4D6" d="M1522.03,94.25c0,19.79-21.27,16.26-21.27,16.26v11.72h85.16c4.83-7.64,9.07-19.47,9.07-37.58
+		c0-7.09-5.42-77.94-92.33-77.94c-86.91,0-88.39,72.52-88.39,72.52v43h75.23c0-4.5,0-8.46,0-11.72c0-34.61,10.74-35.03,15.29-35.03
+		C1507.99,75.49,1522.03,76.74,1522.03,94.25z"/>
+	<path fill="#F2D4D6" d="M1586.49,143.73h-85.72v27.66c0,0,18.35,0,18.35,22.51c0,17.93-0.18,64.67-0.18,64.67h80.47
+		c0,0,0.59-70.5,0.59-91.35C1600,157.02,1593.32,149.14,1586.49,143.73z"/>
+	<path fill="#F2D4D6" d="M1414.28,258.57h75.23c0,0,0-68.07,0-114.84h-75.23V258.57z"/>
+	<path fill="#F2D4D6" d="M271.59,11.87h-75.23V121.9h75.23C271.59,121.9,271.59,56.68,271.59,11.87z"/>
+	<path fill="#F2D4D6" d="M388.72,144.62V259.2h75.23c0,0,0-50.95,0-94.91h92.6v-5.07h0.03v-14.61h-92.63H388.72z"/></g></svg>
+        <div class="fa">El-fagenes opplæringskontor Sørlandet<br>Kjøita 6, 4630 Kristiansand</div>
+      </div>
+      <div class="fc">
+        <div class="fcl">Kontaktperson</div>
+        <div class="fcn">Steffen Hodne</div>
+        <div class="fcp">458 63 025</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
